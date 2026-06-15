@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sana Bir Mesajım Var... ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Telefonda üst üste, PC'de yan yana esnek düzen */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .main-container {
+                flex-direction: row;
+            }
+        }
+
+        /* Romantik Kart Alanı */
+        .proposal-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #ffb3b3;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Fotoğraf Alanı */
+        .photo-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #ffb3b3;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            .proposal-card { width: 55%; }
+            .photo-card { width: 45%; }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        p.subtitle {
+            color: #4a4a4a;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .romantic-poem {
+            font-style: italic;
+            color: #ff2a51;
+            font-size: 16px;
+            margin-top: 20px;
+            border-top: 2px dashed #ffb3b3;
+            padding-top: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .heart-icon {
+            font-size: 55px;
+            color: #ff4d6d;
+            animation: pulse 1s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            z-index: 10;
+        }
+
+        #no-btn {
+            background-color: #cccccc;
+            color: #555555;
+            white-space: nowrap;
+            transition: transform 0.1s ease;
+        }
+
+        .couple-img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 15px;
+            border: 4px solid #ff4d6d;
+            margin: 10px 0;
+        }
+
+        .arrow-text {
+            font-size: 24px;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin: 5px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Gizli Jump Scare Alanı */
+        #jumpscare-container {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index: 99999;
+        }
+
+        #scary-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            background-color: black;
+            animation: shake 0.1s infinite; 
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body onclick="initAudio()">
+
+    <div class="main-container">
+        <!-- SOL TARAF: BÜYÜK FONTLU ROMANTİK KART -->
+        <div class="proposal-card">
+            <div class="heart-icon">❤️</div>
+            <h1>Seni Çok Seviyorum Aşkım!</h1>
+            <p class="subtitle">Benimle sevgili olur musun? 🥰</p>
+            
+            <div class="btn-container">
+                <button id="yes-btn" onclick="triggerJumpscare()">EVET! 💍</button>
+                <button id="no-btn" onmouseover="escapeButton()" onclick="escapeButton()" ontouchstart="escapeButton(event)">HAYIR 💔</button>
+            </div>
+
+            <!-- UZUN VE DUYGUSAL ŞİİR -->
+            <div class="romantic-poem">
+                Gözlerinin içinde buldum ben huzuru,<br>
+                Seninle anladım hayattaki en doğru yolu.<br>
+                Kalp atışım oldun, her nefesimde sen varsın,<br>
+                Sen benim dünyamı aydınlatan sonsuz baharsın.<br><br>
+                Yıldızlar şahidim olsun ki ömrüm boyunca,<br>
+                Ruhum huzur bulacak sadece senin yanına varınca.<br>
+                Gel elini ver bana, bir ömür ayrılmayalım,<br>
+                Bu aşk hikayesini sonsuza dek beraber yazalım... ✨
+            </div>
+        </div>
+
+        <!-- SAĞ TARAF: YENİ GÖNDERDİĞİN FOTOĞRAF VE OK İŞARETLERİ -->
+        <div class="photo-card">
+            <div class="arrow-text">➡️ ➡️ ➡️</div>
+            <div class="arrow-text">✨ BİZ ✨</div>
+            <!-- Yeni fotoğraf kalıcı sunucuya taşınarak yerleştirildi -->
+            <img class="couple-img" src="https://files.catbox.moe/k2mbe0.jpg" alt="Biz">
+            <div class="arrow-text">✨ BİZ ✨</div>
+            <div class="arrow-text">⬅️ ⬅️ ⬅️</div>
+        </div>
+    </div>
+
+    <!-- JUMP SCARE EKRANI -->
+    <div id="jumpscare-container">
+        <img id="scary-img" src="https://files.catbox.moe/1un9cl.png" alt="BOO!">
+    </div>
+
+    <!-- EN SON GÖNDERDİĞİN 5 SANİYELİK KESİLMİŞ KABUS ÇIĞLIĞI -->
+    <!-- Ses kalıcı sunucuya taşınarak yerleştirildi -->
+    <audio id="scream-sound" src="https://files.catbox.moe/5itghp.mp3" preload="auto"></audio>
+
+    <script>
+        var audioInitialized = false;
+
+        // Mobil cihazlarda sesin siyah ekran vermeden anında tetiklenmesi için ön yükleme fonksiyonu
+        function initAudio() {
+            if (!audioInitialized) {
+                var audio = document.getElementById('scream-sound');
+                audio.play().then(function() {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    audioInitialized = true;
+                }).catch(function(e) {
+                    console.log("Ses altyapısı hazırlandı.");
+                });
+            }
+        }
+
+        // HAYIR butonunun çılgınlar gibi kaçmasını sağlayan fonksiyon
+        function escapeButton(event) {
+            if(event) event.preventDefault(); 
+            
+            var noBtn = document.getElementById('no-btn');
+            
+            var randomX = Math.floor(Math.random() * (window.innerWidth - 140));
+            var randomY = Math.floor(Math.random() * (window.innerHeight - 60));
+            
+            if(randomX < 10) randomX = 10;
+            if(randomY < 10) randomY = 10;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '999';
+        }
+
+        // EVET butonuna basılınca korkuyu başlatan fonksiyon
+        function triggerJumpscare() {
+            document.getElementById('jumpscare-container').style.display = 'block';
+            
+            var audio = document.getElementById('scream-sound');
+            audio.volume = 1.0; 
+            
+            var playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(function(error) {
+                    audio.play();
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
